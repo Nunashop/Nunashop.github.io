@@ -174,20 +174,13 @@
             color: #000000;
         }
         
-        .whatsapp {
-            border-left: 5px solid #25D366;
+        .instagram {
+            border-left: 5px solid #E4405F;
+            background: linear-gradient(90deg, #fff, #fff);
         }
         
-        .whatsapp i {
-            color: #25D366;
-        }
-        
-        .telegram {
-            border-left: 5px solid #0088cc;
-        }
-        
-        .telegram i {
-            color: #0088cc;
+        .instagram i {
+            color: #E4405F;
         }
         
         .store {
@@ -235,6 +228,32 @@
             100% { transform: scale(1); }
         }
         
+        .social-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 12px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff6b9d;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
         /* Mobile responsiveness */
         @media (max-width: 480px) {
             .profile-card {
@@ -254,6 +273,11 @@
             .logo {
                 font-size: 28px;
             }
+            
+            .social-stats {
+                gap: 20px;
+                padding: 12px;
+            }
         }
     </style>
 </head>
@@ -265,20 +289,36 @@
         </div>
         
         <div class="promo-banner">
-            ✨ Free Shipping on Orders Over $50 ✨
+            ✨ Follow for Daily Skincare Tips ✨
         </div>
         
         <div class="profile-card">
             <div class="profile-img">
                 <i class="fas fa-crown"></i>
             </div>
-            <h1 class="profile-name">Nuna Beauty</h1>
+            <h1 class="profile-name">Best Skin For You</h1>
             <p class="profile-bio">
-                Your trusted source for <span class="highlight">premium skincare</span>, 
-                beauty tips, and expert advice. 
+                Your #1 source for <span class="highlight">skincare routines</span>, 
+                product reviews, and beauty transformations.
                 <br><br>
-                Shop our curated collection or connect with us below!
+                Join our community of skincare lovers!
             </p>
+            
+            <!-- Social Stats -->
+            <div class="social-stats">
+                <div class="stat">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">Daily</div>
+                    <div class="stat-label">Content</div>
+                </div>
+            </div>
             
             <div class="links-container">
                 <!-- Main Store -->
@@ -287,7 +327,7 @@
                    class="link-button store">
                     <i class="fas fa-shopping-bag"></i>
                     <div class="button-text">
-                        Visit Our Online Store
+                        Visit Our Store
                         <span class="button-subtext">Shop premium skincare products</span>
                     </div>
                     <div class="arrow"><i class="fas fa-chevron-right"></i></div>
@@ -300,31 +340,19 @@
                     <i class="fab fa-tiktok"></i>
                     <div class="button-text">
                         Follow on TikTok
-                        <span class="button-subtext">Daily skincare tips & tutorials</span>
+                        <span class="button-subtext">@best_skin_foryou</span>
                     </div>
                     <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                 </a>
                 
-                <!-- WhatsApp -->
-                <a href="https://wa.me/1234567890?text=Hi%20NunaShop!%20I%20have%20a%20question%20about%20your%20products" 
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/best_skin_foryou?igsh=MWJiZndyb3N1OXNrZA==" 
                    target="_blank" 
-                   class="link-button whatsapp">
-                    <i class="fab fa-whatsapp"></i>
+                   class="link-button instagram">
+                    <i class="fab fa-instagram"></i>
                     <div class="button-text">
-                        Chat on WhatsApp
-                        <span class="button-subtext">Get personal skincare advice</span>
-                    </div>
-                    <div class="arrow"><i class="fas fa-chevron-right"></i></div>
-                </a>
-                
-                <!-- Telegram -->
-                <a href="https://t.me/nunashop" 
-                   target="_blank" 
-                   class="link-button telegram">
-                    <i class="fab fa-telegram"></i>
-                    <div class="button-text">
-                        Join Telegram Channel
-                        <span class="button-subtext">Exclusive deals & updates</span>
+                        Follow on Instagram
+                        <span class="button-subtext">@best_skin_foryou</span>
                     </div>
                     <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                 </a>
@@ -332,10 +360,10 @@
         </div>
         
         <div class="footer">
-            <p>Connect with us on your preferred platform</p>
-            <p class="domain">Nunashop.github.io</p>
+            <p>Connect with us on social media</p>
+            <p class="domain">nunashop.github.io</p>
             <p style="margin-top: 10px; font-size: 12px; color: #bbb;">
-                © 2023 NunaShop Beauty. All rights reserved.
+                © 2024 Best Skin For You. All rights reserved.
             </p>
         </div>
     </div>
@@ -353,6 +381,9 @@
             card.style.opacity = '0';
             card.style.transform = 'translateY(30px)';
             
+            // Animate stats
+            const stats = document.querySelectorAll('.stat-number');
+            
             // Animate links
             const links = document.querySelectorAll('.link-button');
             
@@ -364,6 +395,37 @@
                 card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
                 card.style.opacity = '1';
                 card.style.transform = 'translateY(0)';
+                
+                // Animate stats counting
+                stats.forEach(stat => {
+                    const finalNumber = stat.textContent;
+                    if (finalNumber.includes('K') || finalNumber.includes('M') || finalNumber.includes('+')) {
+                        stat.textContent = '0';
+                        let count = 0;
+                        const target = finalNumber;
+                        const duration = 1500;
+                        const increment = duration / 100;
+                        
+                        const timer = setInterval(() => {
+                            count++;
+                            if (finalNumber.includes('K')) {
+                                stat.textContent = Math.floor(count/2) + 'K+';
+                            } else if (finalNumber.includes('M')) {
+                                stat.textContent = Math.floor(count/10) + 'M+';
+                            } else if (finalNumber === 'Daily') {
+                                stat.textContent = 'Daily';
+                                clearInterval(timer);
+                            } else {
+                                stat.textContent = count + '+';
+                            }
+                            
+                            if (count >= 100) {
+                                clearInterval(timer);
+                                stat.textContent = target;
+                            }
+                        }, increment);
+                    }
+                });
                 
                 // Animate links with delay
                 links.forEach((link, index) => {
@@ -382,30 +444,22 @@
             links.forEach(link => {
                 link.addEventListener('click', function(e) {
                     const platform = this.querySelector('.button-text').textContent.split('\n')[0];
-                    console.log(`NunaShop: Clicked ${platform} link`);
+                    console.log(`Best Skin For You: Clicked ${platform} link`);
                     // Add analytics here
-                });
-            });
-            
-            // Add hover sound effect (optional)
-            links.forEach(link => {
-                link.addEventListener('mouseenter', function() {
-                    this.style.cursor = 'pointer';
                 });
             });
         });
         
-        // Add a simple visitor counter (stored in localStorage)
+        // Visitor counter
         window.addEventListener('load', function() {
-            if (!localStorage.getItem('nunashop_visits')) {
-                localStorage.setItem('nunashop_visits', '0');
+            if (!localStorage.getItem('bestskin_visits')) {
+                localStorage.setItem('bestskin_visits', '0');
             }
-            let visits = parseInt(localStorage.getItem('nunashop_visits'));
+            let visits = parseInt(localStorage.getItem('bestskin_visits'));
             visits++;
-            localStorage.setItem('nunashop_visits', visits.toString());
+            localStorage.setItem('bestskin_visits', visits.toString());
             
-            // Display in console (you can show it on page if you want)
-            console.log(`NunaShop visits: ${visits}`);
+            console.log(`Best Skin For You visits: ${visits}`);
         });
     </script>
 </body>
